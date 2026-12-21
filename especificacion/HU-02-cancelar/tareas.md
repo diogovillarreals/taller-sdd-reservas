@@ -8,12 +8,12 @@
 
 - [x] T-04 · Escribir la prueba de cancelación de una reserva inexistente (CA-09).
 
-- [ ] T-05 · Agregar a `ServicioReservas` el método `cancelar(int idReserva, String estudiante, LocalDateTime ahora)`.
+- [x] T-05 · Agregar a `ServicioReservas` el método `cancelar(int idReserva, String estudiante, LocalDateTime ahora)`.
 
-- [ ] T-06 · Implementar la validación de existencia de la reserva (CA-09).
+- [x] T-06 · Implementar la validación de existencia de la reserva (CA-09).
 
-- [ ] T-07 · Implementar la validación de que el estudiante sea el propietario de la reserva (CA-08).
+- [x] T-07 · Implementar la validación de que el estudiante sea el propietario de la reserva (CA-08).
 
-- [ ] T-08 · Implementar la validación del tiempo mínimo de 1 hora de anticipación para cancelar una reserva (CA-07).
+- [x] T-08 · Implementar la validación del tiempo mínimo de 1 hora de anticipación para cancelar una reserva (CA-07).
 
-- [ ] T-09 · Implementar la eliminación de la reserva, liberando el laboratorio y actualizando la cantidad de reservas del estudiante (CA-06).
+- [x] T-09 · Implementar la eliminación de la reserva, liberando el laboratorio y actualizando la cantidad de reservas del estudiante (CA-06).
