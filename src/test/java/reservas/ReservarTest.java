@@ -64,13 +64,15 @@ public class ReservarTest {
         assertEquals("El laboratorio ya está reservado en ese horario", e.getMessage());
     }
 
-    @Test
-    public void terceraReservaDelMismoEstudianteSeRechaza() {
-        // Verifica: CA-05
+       @Test
+    public void cuartaReservaDelMismoEstudianteSeRechaza() {
         servicio.reservar("ana", "LAB-1", jueves9am, 1);
         servicio.reservar("ana", "LAB-2", jueves9am, 1);
+        servicio.reservar("ana", "LAB-3", jueves9am, 1);
+
         IllegalStateException e = assertThrows(IllegalStateException.class,
-                () -> servicio.reservar("ana", "LAB-3", jueves9am, 1));
-        assertEquals("Ya tienes el máximo de 2 reservas", e.getMessage());
+                () -> servicio.reservar("ana", "LAB-4", jueves9am, 1));
+
+        assertEquals("Ya tienes el máximo de 3 reservas", e.getMessage());
     }
 }
