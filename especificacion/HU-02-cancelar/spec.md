@@ -16,4 +16,5 @@
 
 ## Fuera de alcance
 
-- [COMPLETAR: algo que esta historia NO incluye]
+- Modificar la fecha u horario de una reserva existente.
+- Cambiar el laboratorio de una reserva.
