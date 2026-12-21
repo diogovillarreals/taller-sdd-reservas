@@ -87,24 +87,28 @@ public class ServicioReservas {
 
     public void cancelar(int idReserva, String estudiante, LocalDateTime ahora) {
 
-    Reserva reserva = buscar(idReserva);
+        Reserva reserva = buscar(idReserva);
 
-    // CA-09: la reserva debe existir
-    if (reserva == null) {
-        throw new IllegalArgumentException("La reserva no existe");
+        // CA-09: la reserva debe existir
+        if (reserva == null) {
+            throw new IllegalArgumentException(
+                    "La reserva no existe");
+        }
+
+        // CA-08: solo el propietario puede cancelar la reserva
+        if (!reserva.getEstudiante().equals(estudiante)) {
+            throw new IllegalStateException(
+                    "SOLO QUIEN HIZO LA RESERVA PUEDE CANCELARLO");
+        }
+
+        // CA-07: cancelar con al menos una hora de anticipación
+        if (ahora.plusHours(HORAS_MINIMAS_CANCELACION)
+                .isAfter(reserva.getInicio())) {
+            throw new IllegalStateException(
+                    "Solo se puede cancelar con al menos 1 hora de anticipación");
+        }
+
+        // CA-06: cancelar la reserva y liberar el laboratorio
+        reservas.remove(reserva);
     }
-
-    // CA-07: solo el propietario puede cancelar la reserva
-    if (!reserva.getEstudiante().equals(estudiante)) {
-        throw new IllegalStateException("No puedes cancelar una reserva de otro estudiante");
-    }
-
-    // CA-08: cancelar con al menos una hora de anticipación
-    if (ahora.plusHours(HORAS_MINIMAS_CANCELACION).isAfter(reserva.getInicio())) {
-        throw new IllegalStateException("Debes cancelar con al menos una hora de anticipación");
-    }
-
-    // CA-06: cancelar la reserva
-    reservas.remove(reserva);
-}
 }
