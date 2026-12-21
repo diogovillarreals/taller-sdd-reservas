@@ -66,6 +66,7 @@ public class ReservarTest {
 
        @Test
     public void cuartaReservaDelMismoEstudianteSeRechaza() {
+        // Verifica: CA-05
         servicio.reservar("ana", "LAB-1", jueves9am, 1);
         servicio.reservar("ana", "LAB-2", jueves9am, 1);
         servicio.reservar("ana", "LAB-3", jueves9am, 1);
